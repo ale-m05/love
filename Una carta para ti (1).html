@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una carta para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffaf3;--ink:#4a2a2a;--red:#b8182b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),radial-gradient(circle at 50% 35%,#a8131f,#6b0b15);font-family:Georgia,serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.hint{position:relative;z-index:10;color:#f9dfe2;font-family:'Caveat',cursive;font-size:1.7rem;margin:0 0 26px;text-align:center}
+.scene{width:min(84vw,360px)}
+.wrap{position:relative;width:100%;aspect-ratio:1.4;cursor:pointer;isolation:isolate;transition:margin-top .9s cubic-bezier(.3,.8,.3,1);outline-offset:8px}
+.wrap.open{margin-top:56%}
+.wrap>*{position:absolute}
+.doily{right:-12%;top:-14%;width:62%;z-index:0;transform:rotate(8deg)}
+.back{inset:0;background:#d9a4ac;border-radius:6px;z-index:1;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.flapin{left:0;right:0;top:0;height:58%;background:#e9b8bf;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:5;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.wrap.open .flapin{transform:rotateX(180deg);z-index:2;transition:transform .6s,z-index 0s .25s}
+.letter{left:6%;right:6%;top:8%;height:84%;background:var(--paper);border-radius:4px;z-index:3;padding:5% 6% 0;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:top .9s cubic-bezier(.3,.8,.3,1),height .9s cubic-bezier(.3,.8,.3,1)}
+.wrap.open .letter{top:-78%;height:100%}
+.letter{background-image:repeating-linear-gradient(transparent 0 22px,rgba(184,24,43,.13) 22px 23px);background-origin:content-box}
+.reader{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 3vh);bottom:calc(env(safe-area-inset-bottom,0px) + 3vh);width:min(92vw,440px);transform:translateX(-50%) scale(.92);background:var(--paper);border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s;z-index:20}
+.reading .reader{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.reader-text{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:28px 24px 12px;font-family:'Caveat',cursive;font-weight:500;font-size:1.4rem;line-height:1.4;color:var(--ink);text-align:center}
+.reader-text p{margin:0 0 .9em}
+.sign{display:block;margin-top:.4em;color:var(--red);font-weight:600}
+.close{flex:none;margin:8px auto 16px;font-family:'Caveat',cursive;font-size:1.3rem;background:var(--red);color:#fff;border:0;border-radius:999px;padding:8px 24px;cursor:pointer}
+.pocket{inset:0;background:linear-gradient(#f7ede1,#ead9c6);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:6px;z-index:4}
+.pocket-line{inset:0;z-index:4;pointer-events:none}
+.h1{left:5%;top:-9%;width:13%;z-index:6;transform:rotate(-12deg)}
+.h2{left:13%;top:-1%;width:11%;z-index:6;transform:rotate(8deg)}
+.h1,.h2{transition:opacity .4s}.wrap.open .h1,.wrap.open .h2{opacity:0}
+.star{right:-9%;top:48%;width:14%;z-index:0;transform:rotate(12deg)}
+.stamp{right:5%;bottom:6%;width:22%;z-index:6;opacity:.7;transform:rotate(-10deg)}
+.flower{left:-9%;bottom:-16%;width:26%;z-index:8;transform:rotate(-20deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.bow{left:50%;top:52%;width:38%;margin:-14% 0 0 -19%;z-index:7;transition:transform .5s,opacity .4s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.wrap.open .bow{opacity:0;transform:scale(.6) translateY(30px)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<p class="hint" id="hint">Tengo algo para ti Mi amor.</p>
+<div class="scene">
+<div class="wrap" id="env" role="button" tabindex="0" aria-expanded="false" aria-label="Abrir la carta">
+
+  <svg class="doily" viewBox="0 0 100 92" aria-hidden="true">
+    <path d="M50 88C10 58 2 38 8 22 14 6 38 4 50 24 62 4 86 6 92 22 98 38 90 58 50 88Z" fill="#fbf4ec" stroke="#fff" stroke-width="5" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+    <path d="M50 78C18 54 12 38 17 26 22 14 40 13 50 29 60 13 78 14 83 26 88 38 82 54 50 78Z" fill="none" stroke="#e7cfc6" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/>
+    <path d="M50 66C28 48 25 38 29 31 33 24 44 24 50 35 56 24 67 24 71 31 75 38 72 48 50 66Z" fill="none" stroke="#e7cfc6" stroke-width="1.2"/>
+  </svg>
+
+  <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1 15,9 23,9.5 17,15 19,23 12,18.5 5,23 7,15 1,9.5 9,9" fill="#c01a2d" stroke="#ff8d99" stroke-width=".6" stroke-dasharray="1 1.2"/></svg>
+
+  <div class="back"></div>
+  <div class="flapin"></div>
+  <div class="letter"></div>
+  <div class="pocket"></div>
+  <svg class="pocket-line" viewBox="0 0 140 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L70 56 140 0M0 100L58 50M140 100L82 50" fill="none" stroke="#d3bda8" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg>
+
+  <svg class="h1" viewBox="0 0 24 22" aria-hidden="true"><path id="hp" d="M12 21C-5 9 1 -1 8 2 10 3 11.4 4.4 12 6 12.6 4.4 14 3 16 2 23 -1 29 9 12 21Z" fill="#d1182d" stroke="#fff" stroke-width="1.6"/></svg>
+  <svg class="h2" viewBox="0 0 24 22" aria-hidden="true"><use href="#hp"/></svg>
+
+  <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true">
+    <circle cx="30" cy="30" r="27" fill="none" stroke="#a8586a" stroke-width="2"/>
+    <circle cx="30" cy="30" r="20" fill="none" stroke="#a8586a" stroke-width="1" stroke-dasharray="2 2"/>
+    <path d="M30 40C18 32 20 24 25 24 27 24 29 25.5 30 27.5 31 25.5 33 24 35 24 40 24 42 32 30 40Z" fill="#a8586a"/>
+  </svg>
+
+  <svg class="bow" viewBox="0 0 120 80" aria-hidden="true">
+    <defs><pattern id="g" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#d1182d" opacity=".55"/><rect width="8" height="4" fill="#d1182d" opacity=".55"/></pattern></defs>
+    <path d="M58 36C30 2 4 10 7 36 4 62 30 70 58 40Z" fill="url(#g)" stroke="#c9a9a9" stroke-width="1"/>
+    <path d="M62 36C90 2 116 10 113 36 116 62 90 70 62 40Z" fill="url(#g)" stroke="#c9a9a9" stroke-width="1"/>
+    <path d="M52 44L36 78 54 70 60 48ZM68 44L84 78 66 70 60 48Z" fill="url(#g)" stroke="#c9a9a9" stroke-width="1"/>
+    <rect x="50" y="26" width="20" height="22" rx="5" fill="url(#g)" stroke="#c9a9a9" stroke-width="1"/>
+  </svg>
+
+  <svg class="flower" viewBox="0 0 100 100" aria-hidden="true">
+    <g fill="#8e0f1e" stroke="#5e0712" stroke-width="1.2">
+      <ellipse cx="50" cy="24" rx="17" ry="25"/><ellipse cx="50" cy="24" rx="17" ry="25" transform="rotate(72 50 50)"/>
+      <ellipse cx="50" cy="24" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="24" rx="17" ry="25" transform="rotate(216 50 50)"/>
+      <ellipse cx="50" cy="24" rx="17" ry="25" transform="rotate(288 50 50)"/>
+    </g>
+    <circle cx="50" cy="50" r="8" fill="#3d0309"/><circle cx="50" cy="50" r="3" fill="#e6b84a"/>
+  </svg>
+</div>
+</div>
+<div class="reader" id="reader" role="dialog" aria-label="Carta para Marisol">
+  <div class="reader-text" id="rtext">
+    <p>Hoy no es un día cualquiera...<br>Hoy el mundo se viste de amor, las estrellas parecen brillar un poquito más y los corazones encuentran mil maneras de expresar lo que sienten.</p>
+    <p>Pero yo no necesito que exista un día especial para recordarte cuánto te amo, Marisol, porque desde que llegaste a mi vida, todos mis días tienen un motivo para sonreír.</p>
+    <p>Si el amor fuera poesía, tú serías cada uno de mis versos; si fuera una estrella, serías la que ilumina mis noches; y si fuera un sueño, sería aquel del que jamás quisiera despertar.</p>
+    <p>No sé qué tan infinito puede ser el universo, pero sí sé que, entre tantas personas y tantos caminos, mi corazón tuvo la dicha de encontrarte a ti.</p>
+    <p>Quiero seguir escribiendo nuestra historia, abrazarte en los días difíciles, celebrar contigo los momentos felices y recordarte, una y mil veces, que eres una de las partes más bonitas de mi vida.</p>
+    <p>Porque no quiero regalarte solamente palabras bonitas... quiero regalarte un amor que puedas sentir en cada abrazo, en cada mirada y en cada pequeño detalle.</p>
+    <p><strong>Marisol, si tuviera que elegir nuevamente entre todos los destinos del mundo, volvería a elegirte a ti.</strong></p>
+    <span class="sign">Con todo mi amor, hoy, mañana y en cada uno de los días que la vida nos permita compartir ♥, Te amo mi amor♥</span>
+  </div>
+  <button class="close" id="close">Guardar la carta ♥</button>
+</div>
+<script>
+var env=document.getElementById('env'),hint=document.getElementById('hint'),rt=document.getElementById('rtext'),timer;
+var closedText='Tengo algo para ti Mi amor.';
+function setOpen(o){
+  env.classList.toggle('open',o);env.setAttribute('aria-expanded',o);
+  hint.textContent=o?'Para ti ♥':closedText;
+  clearTimeout(timer);
+  if(o){timer=setTimeout(function(){rt.scrollTop=0;document.body.classList.add('reading');},1300);}
+  else{document.body.classList.remove('reading');}
+}
+env.addEventListener('click',function(){setOpen(!env.classList.contains('open'));});
+env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!env.classList.contains('open'));}});
+document.getElementById('close').addEventListener('click',function(){setOpen(false);});
+</script>
+</body>
+</html>
